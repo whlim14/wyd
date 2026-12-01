@@ -25,7 +25,7 @@ window.WYD_BOARD_CONFIG = {
   donation: 172500000,
 
   // 2페이지 홈스테이 가구 표시 형태 ('grid': 3열, 'grid2': 2열, 'list': 1열)
-  layoutType: 'grid2',
+  layoutType: 'list',
 
   // 2페이지 명단 자동 스크롤 속도 (px/초)
   scrollSpeed: 45,
