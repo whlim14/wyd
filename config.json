@@ -9,7 +9,7 @@
   "homestayHouseholds": 50,
   "volunteers": 11,
   "donation": 145000000,
-  "layoutType": "grid2",
+  "layoutType": "list",
   "scrollSpeed": 45,
   "hostNames": [
     "김요한 가정",
