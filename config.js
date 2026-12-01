@@ -6,22 +6,22 @@ window.WYD_BOARD_CONFIG = {
   targetDate: '2027-08-03',
 
   // 1페이지 ↔ 2페이지 자동 전환 간격 (초, 0이면 1페이지만 고정)
-  intervalSec: 15,
+  intervalSec: 5,
 
   // 페이지 전체 자동 새로고침 주기 (밀리초, 0이면 끄기 / 예: 600000 = 10분)
-  reloadIntervalMs: 60000,
+  reloadIntervalMs: 30000,
 
   // 로고 파일 경로 (저장소 같은 폴더에 둔 이미지 파일명) 및 크기(px)
   logoSrc: 'logo.png',
-  logoSize: 450,
+  logoSize: 550,
 
   // 배경 이미지 파일 경로 (비워두면 기본 하늘·남산타워·군중 배경 사용 / 예: 'bg.jpg')
   bgSrc: '',
 
   // 주요 현황 수치
-  homestayPeople: 2480,
-  homestayHouseholds: 1240,
-  volunteers: 892,
+  homestayPeople: 100,
+  homestayHouseholds: 50,
+  volunteers: 11,
   donation: 172500000,
 
   // 2페이지 홈스테이 가구 표시 형태 ('grid': 3열, 'grid2': 2열, 'list': 1열)
