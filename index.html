@@ -32,7 +32,6 @@
     overflow: hidden;
   }
 
-  /* 9:16 세로형 FHD 기준 컨테이너 (화면 크기에 맞춰 자동 스케일링) */
   #tv-wrapper {
     width: 1080px;
     height: 1920px;
@@ -48,7 +47,6 @@
     flex-direction: column;
   }
 
-  /* 배경 구름 & 남산타워 실루엣 */
   .bg-decor {
     position: absolute;
     inset: 0;
@@ -56,7 +54,6 @@
     z-index: 0;
   }
 
-  /* 남산타워 SVG 배경 */
   .namsan-bg {
     position: absolute;
     right: -20px;
@@ -65,7 +62,6 @@
     opacity: 0.28;
   }
 
-  /* 하단 환호하는 군중 실루엣 */
   .crowd-bg {
     position: absolute;
     bottom: 0;
@@ -75,7 +71,6 @@
     opacity: 0.55;
   }
 
-  /* 페이지 공통 스타일 */
   .page {
     position: absolute;
     inset: 0;
@@ -94,7 +89,6 @@
     visibility: visible;
   }
 
-  /* 상단 로고 영역 */
   .logo-area {
     width: 100%;
     display: flex;
@@ -112,17 +106,6 @@
     transition: width 0.2s;
   }
 
-  /* 기본 SVG 로고 (이미지 미업로드 시 표시) */
-  #default-logo {
-    width: var(--logo-width);
-    max-width: 90%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-  }
-
-  /* 성경 말씀 (70px, 로고와 간섭 없도록 아래로 조정) */
   .motto-area {
     text-align: center;
     margin-top: 20px;
@@ -149,7 +132,6 @@
     color: #1a3673;
   }
 
-  /* D-Day 메인 카드 */
   .dday-card {
     width: 100%;
     background: var(--card-bg);
@@ -180,7 +162,6 @@
     color: var(--accent-red);
   }
 
-  /* 지표 카드 공통 */
   .stat-list {
     width: 100%;
     display: flex;
@@ -220,7 +201,6 @@
     justify-content: center;
   }
 
-  /* 홈스테이 & 봉사자 카드: 아이콘(로고) + 텍스트 묶음을 카드 정가운데로 배치 */
   .stat-card.center-group {
     justify-content: center;
     gap: 48px;
@@ -271,7 +251,6 @@
     margin-top: 6px;
   }
 
-  /* ================= 2페이지: 홈스테이 신청 가구 명단 ================= */
   .page2-header {
     text-align: center;
     margin-bottom: 35px;
@@ -309,7 +288,6 @@
     flex-direction: column;
   }
 
-  /* 스크롤 영역 래퍼 */
   #host-scroll-viewport {
     width: 100%;
     height: 100%;
@@ -322,7 +300,6 @@
     will-change: transform;
   }
 
-  /* 바둑판 형태 (3열 그리드) */
   .host-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -345,7 +322,6 @@
     text-overflow: ellipsis;
   }
 
-  /* 바둑판 형태 (2열 그리드) */
   .host-grid-2 {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -368,7 +344,6 @@
     text-overflow: ellipsis;
   }
 
-  /* 리스트 형태 (1열 목록) */
   .host-list {
     display: flex;
     flex-direction: column;
@@ -389,7 +364,6 @@
     box-shadow: 0 4px 10px rgba(0,0,0,0.04);
   }
 
-  /* 페이지 인디케이터 (하단 작게 표시) */
   .page-dots {
     position: absolute;
     bottom: 35px;
@@ -414,7 +388,6 @@
     background: var(--primary-blue);
   }
 
-  /* ================= 관리자 설정 패널 (우측 상단 숨김 버튼) ================= */
   #settings-toggle {
     position: fixed;
     top: 16px;
@@ -558,16 +531,14 @@
     margin-top: 4px;
   }
 </style>
+<!-- 외부 인풋 설정 파일 (config.js) -->
+<script src="config.js"></script>
 </head>
 <body>
 
-  <!-- 설정 열기 버튼 -->
   <button id="settings-toggle" onclick="openSettings()">⚙️ 설정 / 입력</button>
 
-  <!-- TV 세로형 메인 프레임 (1080x1920) -->
   <div id="tv-wrapper">
-    
-    <!-- 기본 배경 그래픽 (사용자 배경 이미지 미적용 시 표시) -->
     <div class="bg-decor" id="default-bg-decor">
       <svg class="namsan-bg" viewBox="0 0 300 500" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M148 10H152V95H148V10Z" fill="#689fd8"/>
@@ -583,27 +554,11 @@
       </svg>
     </div>
 
-    <!-- ================= PAGE 1: 메인 현황판 ================= -->
     <div id="page-1" class="page active">
-      
-      <!-- 1. 상단 로고 (가운데 정렬 & 기본 350px) -->
       <div class="logo-area">
-        <img id="logo-img" src="" alt="로고" style="display:none;">
-        <div id="default-logo">
-          <svg viewBox="0 0 360 150" width="100%" xmlns="http://www.w3.org/2000/svg">
-            <path d="M85 10 H103 V115 H85 Z" fill="#d92534"/>
-            <path d="M55 32 H133 V48 H55 Z" fill="#f59e0b"/>
-            <path d="M25 125 C55 85, 95 75, 145 60 C125 95, 85 120, 35 135 Z" fill="#1c449b"/>
-            <path d="M45 135 C75 100, 110 90, 155 78 C135 110, 95 130, 55 142 Z" fill="#0ea5e9"/>
-            <path d="M125 130 C130 95, 145 75, 165 65 C172 95, 160 125, 135 140 Z" fill="#16a34a"/>
-            <text x="185" y="56" font-family="Noto Sans KR, sans-serif" font-weight="900" font-size="44" fill="#1c449b">WYD</text>
-            <text x="185" y="102" font-family="Noto Sans KR, sans-serif" font-weight="900" font-size="44" fill="#1c449b">2027</text>
-            <text x="187" y="134" font-family="Noto Sans KR, sans-serif" font-weight="900" font-size="27" fill="#d92534" letter-spacing="1">SEOUL</text>
-          </svg>
-        </div>
+        <img id="logo-img" src="logo.png" alt="로고">
       </div>
 
-      <!-- 2. 성경 말씀 (70px, 로고와 간섭 없도록 아래로 조정) -->
       <div class="motto-area">
         <div class="motto-main">
           용기를 내어라.<br>
@@ -612,7 +567,6 @@
         <div class="motto-verse">(요한 16.33)</div>
       </div>
 
-      <!-- 3. D-Day 카운터 (2027년 8월 3일 기준) -->
       <div class="dday-card">
         <div class="dday-text">
           <span class="dday-d" id="dday-prefix">D -</span>
@@ -620,10 +574,7 @@
         </div>
       </div>
 
-      <!-- 4. 3대 현황 카드 -->
       <div class="stat-list">
-        
-        <!-- 카드 1: 홈스테이 가능 인원 (아이콘+텍스트 전체 가운데 정렬) -->
         <div class="stat-card center-group">
           <div class="stat-icon">
             <svg viewBox="0 0 100 100" width="110" height="110" fill="#1c449b">
@@ -640,7 +591,6 @@
           </div>
         </div>
 
-        <!-- 카드 2: 봉사자 수 (아이콘+텍스트 전체 가운데 정렬) -->
         <div class="stat-card center-group">
           <div class="stat-icon">
             <svg viewBox="0 0 100 100" width="115" height="115" fill="#1c449b">
@@ -661,7 +611,6 @@
           </div>
         </div>
 
-        <!-- 카드 3: 기부 약정서 (9자리 이상 자동 폰트 축소 지원) -->
         <div class="stat-card">
           <div class="stat-icon">
             <svg viewBox="0 0 100 100" width="110" height="110" fill="#d92534">
@@ -676,27 +625,12 @@
             </div>
           </div>
         </div>
-
       </div>
     </div>
 
-    <!-- ================= PAGE 2: 홈스테이 신청 가구 명단 (자동 스크롤 지원) ================= -->
     <div id="page-2" class="page">
-      
       <div class="logo-area" style="min-height: 160px; margin-bottom: 15px;">
-        <img id="logo-img-p2" src="" alt="로고" style="display:none; width: 260px;">
-        <div id="default-logo-p2" style="width: 260px;">
-          <svg viewBox="0 0 360 150" width="100%" xmlns="http://www.w3.org/2000/svg">
-            <path d="M85 10 H103 V115 H85 Z" fill="#d92534"/>
-            <path d="M55 32 H133 V48 H55 Z" fill="#f59e0b"/>
-            <path d="M25 125 C55 85, 95 75, 145 60 C125 95, 85 120, 35 135 Z" fill="#1c449b"/>
-            <path d="M45 135 C75 100, 110 90, 155 78 C135 110, 95 130, 55 142 Z" fill="#0ea5e9"/>
-            <path d="M125 130 C130 95, 145 75, 165 65 C172 95, 160 125, 135 140 Z" fill="#16a34a"/>
-            <text x="185" y="56" font-family="Noto Sans KR, sans-serif" font-weight="900" font-size="44" fill="#1c449b">WYD</text>
-            <text x="185" y="102" font-family="Noto Sans KR, sans-serif" font-weight="900" font-size="44" fill="#1c449b">2027</text>
-            <text x="187" y="134" font-family="Noto Sans KR, sans-serif" font-weight="900" font-size="27" fill="#d92534" letter-spacing="1">SEOUL</text>
-          </svg>
-        </div>
+        <img id="logo-img-p2" src="logo.png" alt="로고" style="width: 260px;">
       </div>
 
       <div class="page2-header">
@@ -712,30 +646,29 @@
           </div>
         </div>
       </div>
-
     </div>
 
-    <!-- 하단 페이지 표시 점 -->
     <div class="page-dots">
       <div class="dot active" id="dot-1"></div>
       <div class="dot" id="dot-2"></div>
     </div>
-
   </div>
 
-  <!-- ================= 관리자 설정 모달 ================= -->
   <div id="settings-modal">
     <div class="modal-box">
       <div class="modal-header">
-        <h2>📺 현황판 데이터 및 화면 설정</h2>
+        <h2>📺 임시 미리보기 및 설정</h2>
         <button onclick="closeSettings()" style="background:none; border:none; font-size:22px; cursor:pointer;">✕</button>
+      </div>
+      <div class="help-text" style="margin-bottom:14px; color:#1c449b; font-weight:700;">
+        영구 반영은 저장소 <b>config.js</b> 파일을 수정해 커밋하세요. 여기서는 현재 화면 임시 미리보기만 가능합니다.
       </div>
 
       <div class="form-group">
-        <label>상단 로고 이미지 업로드 (PNG/JPG)</label>
+        <label>상단 로고 임시 미리보기 (PNG/JPG)</label>
         <div style="display:flex; gap:8px; align-items:center;">
           <input type="file" id="in-logo-file" accept="image/*" onchange="handleLogoUpload(event)" style="flex:1;">
-          <button type="button" class="btn-small" onclick="clearLogoImage()">기본 로고로</button>
+          <button type="button" class="btn-small" onclick="clearLogoImage()">config.js 로고로</button>
         </div>
         <div style="margin-top:8px; display:flex; align-items:center; gap:10px;">
           <span style="font-size:13px;">로고 크기:</span>
@@ -745,12 +678,11 @@
       </div>
 
       <div class="form-group">
-        <label>뒷 배경 이미지 업로드 (세로형 1080×1920 권장)</label>
+        <label>뒷 배경 이미지 임시 미리보기 (세로형 1080×1920 권장)</label>
         <div style="display:flex; gap:8px; align-items:center;">
           <input type="file" id="in-bg-file" accept="image/*" onchange="handleBgUpload(event)" style="flex:1;">
           <button type="button" class="btn-small" onclick="clearBgImage()">기본 배경으로</button>
         </div>
-        <div class="help-text">이미지를 넣으면 기본 하늘·남산타워·군중 배경 대신 업로드한 배경 이미지가 표시됩니다.</div>
       </div>
 
       <div class="form-row">
@@ -805,26 +737,25 @@
 
       <div class="form-group">
         <label>홈스테이 신청 가구 명단 (쉼표 또는 줄바꿈으로 구분)</label>
-        <textarea id="in-host-names" rows="4">김요한 가정, 이마리아 가정, 박베드로 가정, 최바오로 가정, 정안나 가정, 강미카엘 가정, 조가브리엘 가정, 윤라파엘 가정, 장데레사 가정, 임프란치스코 가정, 한글라라 가정, 오세바스티아노 가정, 서아녜스 가정, 신토마스 가정, 권체칠리아 가정, 황안드레아 가정, 안스텔라 가정, 송루카 가정, 유베르나르도 가정, 홍세실리아 가정, 문요셉 가정, 양클라라 가정, 손프란치스코 가정, 배아우구스티노 가정, 백효주아녜스 가정, 허바오로 가정, 남스테파노 가정, 심마르타 가정, 노베드로 가정, 하유스티노 가정, 곽데레사 가정, 성안토니오 가정, 차모니카 가정, 주그레고리오 가정, 우엘리사벳 가정, 구비오 가정</textarea>
-        <div class="help-text">명단이 한 페이지를 가득 채우면 위에서 아래로 부드럽게 자동 스크롤됩니다.</div>
+        <textarea id="in-host-names" rows="4"></textarea>
       </div>
 
       <div class="btn-group">
-        <button class="btn btn-secondary" onclick="resetDefaults()">초기화</button>
-        <button class="btn btn-primary" onclick="saveAndApply()">저장 및 적용</button>
+        <button class="btn btn-secondary" onclick="resetDefaults()">config.js 값으로 되돌리기</button>
+        <button class="btn btn-primary" onclick="saveAndApply()">임시 적용</button>
       </div>
       <button class="btn btn-fullscreen" onclick="toggleFullScreen()">🖥️ TV 전체화면 모드 전환 (F11)</button>
     </div>
   </div>
 
 <script>
-  // 기본 상태값
-  const defaultState = {
+  const fallbackState = {
     targetDate: '2027-08-03',
     intervalSec: 15,
+    reloadIntervalMs: 600000,
+    logoSrc: 'logo.png',
     logoSize: 350,
-    logoDataUrl: '',
-    bgDataUrl: '',
+    bgSrc: '',
     homestayPeople: 2480,
     homestayHouseholds: 1240,
     volunteers: 892,
@@ -834,14 +765,27 @@
     hostNames: "김요한 가정, 이마리아 가정, 박베드로 가정, 최바오로 가정, 정안나 가정, 강미카엘 가정, 조가브리엘 가정, 윤라파엘 가정, 장데레사 가정, 임프란치스코 가정, 한글라라 가정, 오세바스티아노 가정, 서아녜스 가정, 신토마스 가정, 권체칠리아 가정, 황안드레아 가정, 안스텔라 가정, 송루카 가정, 유베르나르도 가정, 홍세실리아 가정, 문요셉 가정, 양클라라 가정, 손프란치스코 가정, 배아우구스티노 가정, 백효주아녜스 가정, 허바오로 가정, 남스테파노 가정, 심마르타 가정, 노베드로 가정, 하유스티노 가정, 곽데레사 가정, 성안토니오 가정, 차모니카 가정, 주그레고리오 가정, 우엘리사벳 가정, 구비오 가정"
   };
 
-  let state = { ...defaultState };
+  function normalizeExternalConfig(ext) {
+    if (!ext || typeof ext !== 'object') return {};
+    const copy = { ...ext };
+    if (Array.isArray(copy.hostNames)) {
+      copy.hostNames = copy.hostNames.join(', ');
+    }
+    return copy;
+  }
+
+  let baseConfig = {
+    ...fallbackState,
+    ...normalizeExternalConfig(window.WYD_BOARD_CONFIG)
+  };
+  let state = { ...baseConfig, tempLogoDataUrl: '', tempBgDataUrl: '' };
   let currentPage = 1;
   let slideTimer = null;
+  let reloadTimer = null;
   let scrollAnimId = null;
   let scrollOffset = 0;
   let lastFrameTime = 0;
 
-  // 화면 크기에 맞춰 1080x1920 비율 자동 조절
   function fitScreen() {
     const wrapper = document.getElementById('tv-wrapper');
     const scaleX = window.innerWidth / 1080;
@@ -852,13 +796,11 @@
   window.addEventListener('resize', fitScreen);
   fitScreen();
 
-  // D-Day 계산 함수 (2027년 8월 3일 기준)
   function updateDDay() {
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const [y, m, d] = state.targetDate.split('-').map(Number);
     const target = new Date(y, m - 1, d);
-    
     const diffTime = target - today;
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
@@ -877,7 +819,6 @@
     }
   }
 
-  // 9자리 이상 기부금액 폰트 크기 자동 조절 (넘침 방지)
   function adjustDonationFontSize(formattedText) {
     const numEl = document.getElementById('disp-donation');
     const unitEl = document.getElementById('disp-donation-unit');
@@ -907,7 +848,6 @@
     return { className: 'host-grid', gap: 20, displayType: 'grid', isGrid: true };
   }
 
-  // 2페이지 홈스테이 명단 렌더링 및 자동 스크롤 설정
   function renderHostNames() {
     const mainList = document.getElementById('host-display');
     const cloneList = document.getElementById('host-display-clone');
@@ -922,7 +862,7 @@
     cloneList.className = cfg.className;
     cloneList.style.marginTop = cfg.gap + 'px';
 
-    const rawList = state.hostNames
+    const rawList = String(state.hostNames || '')
       .split(/[,\n]+/)
       .map(s => s.trim())
       .filter(s => s.length > 0);
@@ -946,7 +886,6 @@
     cloneList.style.display = 'none';
   }
 
-  // 명단이 뷰포트보다 길면 부드럽게 무한 자동 스크롤
   function startAutoScrollIfNeeded() {
     stopAutoScroll();
     const viewport = document.getElementById('host-scroll-viewport');
@@ -994,42 +933,23 @@
     }
   }
 
-  // 화면 전체 데이터 반영
   function applyStateToUI() {
-    // 1. 상단 로고 적용
     document.documentElement.style.setProperty('--logo-width', state.logoSize + 'px');
-    const logoImg = document.getElementById('logo-img');
-    const defLogo = document.getElementById('default-logo');
-    const logoImgP2 = document.getElementById('logo-img-p2');
-    const defLogoP2 = document.getElementById('default-logo-p2');
+    const activeLogoSrc = state.tempLogoDataUrl || state.logoSrc || 'logo.png';
+    document.getElementById('logo-img').src = activeLogoSrc;
+    document.getElementById('logo-img-p2').src = activeLogoSrc;
 
-    if (state.logoDataUrl) {
-      logoImg.src = state.logoDataUrl;
-      logoImg.style.display = 'block';
-      defLogo.style.display = 'none';
-
-      logoImgP2.src = state.logoDataUrl;
-      logoImgP2.style.display = 'block';
-      defLogoP2.style.display = 'none';
-    } else {
-      logoImg.style.display = 'none';
-      defLogo.style.display = 'flex';
-      logoImgP2.style.display = 'none';
-      defLogoP2.style.display = 'flex';
-    }
-
-    // 2. 뒷 배경 이미지 적용
     const wrapper = document.getElementById('tv-wrapper');
     const bgDecor = document.getElementById('default-bg-decor');
-    if (state.bgDataUrl) {
-      wrapper.style.backgroundImage = `url('${state.bgDataUrl}')`;
+    const activeBgSrc = state.tempBgDataUrl || state.bgSrc;
+    if (activeBgSrc) {
+      wrapper.style.backgroundImage = `url('${activeBgSrc}')`;
       bgDecor.style.display = 'none';
     } else {
       wrapper.style.backgroundImage = 'linear-gradient(180deg, #b8daf5 0%, #dcecfb 35%, #e6f2fc 65%, #9ec9ef 100%)';
       bgDecor.style.display = 'block';
     }
 
-    // 3. 수치 데이터 적용
     const peopleStr = Number(state.homestayPeople).toLocaleString();
     const houseStr = Number(state.homestayHouseholds).toLocaleString();
     const volStr = Number(state.volunteers).toLocaleString();
@@ -1048,25 +968,33 @@
       startAutoScrollIfNeeded();
     }
     startSlideTimer();
+    startPageReloadTimer();
   }
 
-  // 페이지 전환 타이머
   function startSlideTimer() {
     if (slideTimer) clearInterval(slideTimer);
-    
     const sec = Number(state.intervalSec);
     if (!sec || sec <= 0) {
       switchPage(1);
       return;
     }
-
     slideTimer = setInterval(() => {
-      if (currentPage === 1) {
-        switchPage(2);
-      } else {
-        switchPage(1);
-      }
+      switchPage(currentPage === 1 ? 2 : 1);
     }, sec * 1000);
+  }
+
+  function startPageReloadTimer() {
+    if (reloadTimer) clearInterval(reloadTimer);
+    const ms = Number(state.reloadIntervalMs);
+    if (!ms || ms <= 0) return;
+
+    reloadTimer = setInterval(() => {
+      const modalOpen = document.getElementById('settings-modal').classList.contains('open');
+      if (modalOpen) return;
+      const url = new URL(window.location.href);
+      url.searchParams.set('v', Date.now());
+      window.location.replace(url.toString());
+    }, ms);
   }
 
   function switchPage(pageNum) {
@@ -1084,7 +1012,6 @@
     }
   }
 
-  // 설정 모달 열기/닫기
   function openSettings() {
     document.getElementById('in-target-date').value = state.targetDate;
     document.getElementById('in-interval').value = state.intervalSec;
@@ -1114,13 +1041,13 @@
     if (!file) return;
     const reader = new FileReader();
     reader.onload = function(evt) {
-      state.logoDataUrl = evt.target.result;
+      state.tempLogoDataUrl = evt.target.result;
     };
     reader.readAsDataURL(file);
   }
 
   function clearLogoImage() {
-    state.logoDataUrl = '';
+    state.tempLogoDataUrl = '';
     document.getElementById('in-logo-file').value = '';
   }
 
@@ -1129,13 +1056,13 @@
     if (!file) return;
     const reader = new FileReader();
     reader.onload = function(evt) {
-      state.bgDataUrl = evt.target.result;
+      state.tempBgDataUrl = evt.target.result;
     };
     reader.readAsDataURL(file);
   }
 
   function clearBgImage() {
-    state.bgDataUrl = '';
+    state.tempBgDataUrl = '';
     document.getElementById('in-bg-file').value = '';
   }
 
@@ -1150,19 +1077,12 @@
     state.layoutType = document.getElementById('in-layout-type').value;
     state.scrollSpeed = Number(document.getElementById('in-scroll-speed').value) || 45;
     state.hostNames = document.getElementById('in-host-names').value;
-
-    try {
-      localStorage.setItem('wyd_board_state_v4', JSON.stringify(state));
-    } catch (e) {
-      alert('이미지 용량이 커서 브라우저 자동 저장 한도를 초과했습니다. 화면에는 정상 적용되나 새로고침 시 이미지를 다시 선택해야 할 수 있습니다.');
-    }
     applyStateToUI();
     closeSettings();
   }
 
   function resetDefaults() {
-    localStorage.removeItem('wyd_board_state_v4');
-    state = { ...defaultState };
+    state = { ...baseConfig, tempLogoDataUrl: '', tempBgDataUrl: '' };
     document.getElementById('in-logo-file').value = '';
     document.getElementById('in-bg-file').value = '';
     openSettings();
@@ -1175,14 +1095,6 @@
     } else {
       document.exitFullscreen();
     }
-  }
-
-  // 저장된 설정 불러오기 (기존 v3 설정이 있으면 함께 호환)
-  const saved = localStorage.getItem('wyd_board_state_v4') || localStorage.getItem('wyd_board_state_v3');
-  if (saved) {
-    try {
-      state = { ...defaultState, ...JSON.parse(saved) };
-    } catch(e) {}
   }
 
   applyStateToUI();
