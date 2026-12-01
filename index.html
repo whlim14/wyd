@@ -322,7 +322,7 @@
     will-change: transform;
   }
 
-  /* 바둑판 형태 */
+  /* 바둑판 형태 (3열 그리드) */
   .host-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -345,7 +345,30 @@
     text-overflow: ellipsis;
   }
 
-  /* 리스트 형태 */
+  /* 바둑판 형태 (2열 그리드) */
+  .host-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    align-content: start;
+  }
+
+  .host-grid-2 .host-item {
+    background: #ffffff;
+    border: 2px solid #d0e2f7;
+    border-radius: 22px;
+    padding: 24px 20px;
+    text-align: center;
+    font-size: 38px;
+    font-weight: 700;
+    color: #1d2939;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 리스트 형태 (1열 목록) */
   .host-list {
     display: flex;
     flex-direction: column;
@@ -769,6 +792,7 @@
           <label>2페이지 홈스테이 가구 표시 형태</label>
           <select id="in-layout-type">
             <option value="grid">바둑판 형태 (3열 그리드)</option>
+            <option value="grid2">바둑판 형태 (2열 그리드)</option>
             <option value="list">리스트 형태 (1열 목록)</option>
           </select>
         </div>
@@ -874,6 +898,15 @@
     }
   }
 
+  function getLayoutConfig(layoutType) {
+    if (layoutType === 'grid2') {
+      return { className: 'host-grid-2', gap: 22, displayType: 'grid', isGrid: true };
+    } else if (layoutType === 'list') {
+      return { className: 'host-list', gap: 16, displayType: 'flex', isGrid: false };
+    }
+    return { className: 'host-grid', gap: 20, displayType: 'grid', isGrid: true };
+  }
+
   // 2페이지 홈스테이 명단 렌더링 및 자동 스크롤 설정
   function renderHostNames() {
     const mainList = document.getElementById('host-display');
@@ -884,10 +917,10 @@
     track.style.transform = 'translateY(0px)';
     scrollOffset = 0;
 
-    const layoutClass = state.layoutType === 'grid' ? 'host-grid' : 'host-list';
-    mainList.className = layoutClass;
-    cloneList.className = layoutClass;
-    cloneList.style.marginTop = state.layoutType === 'grid' ? '20px' : '16px';
+    const cfg = getLayoutConfig(state.layoutType);
+    mainList.className = cfg.className;
+    cloneList.className = cfg.className;
+    cloneList.style.marginTop = cfg.gap + 'px';
 
     const rawList = state.hostNames
       .split(/[,\n]+/)
@@ -901,7 +934,7 @@
     }
 
     const itemsHtml = rawList.map((name, idx) => {
-      if (state.layoutType === 'grid') {
+      if (cfg.isGrid) {
         return `<div class="host-item">${name}</div>`;
       } else {
         return `<div class="host-item"><span>${name}</span><span style="font-size:26px; color:#667085;">#${idx + 1}</span></div>`;
@@ -925,9 +958,9 @@
     const contentHeight = mainList.offsetHeight;
 
     if (contentHeight > viewportHeight) {
-      cloneList.style.display = state.layoutType === 'grid' ? 'grid' : 'flex';
-      const gap = state.layoutType === 'grid' ? 20 : 16;
-      const resetPoint = contentHeight + gap;
+      const cfg = getLayoutConfig(state.layoutType);
+      cloneList.style.display = cfg.displayType;
+      const resetPoint = contentHeight + cfg.gap;
       const speed = Number(state.scrollSpeed) || 45;
 
       setTimeout(() => {
@@ -1119,7 +1152,7 @@
     state.hostNames = document.getElementById('in-host-names').value;
 
     try {
-      localStorage.setItem('wyd_board_state_v3', JSON.stringify(state));
+      localStorage.setItem('wyd_board_state_v4', JSON.stringify(state));
     } catch (e) {
       alert('이미지 용량이 커서 브라우저 자동 저장 한도를 초과했습니다. 화면에는 정상 적용되나 새로고침 시 이미지를 다시 선택해야 할 수 있습니다.');
     }
@@ -1128,7 +1161,7 @@
   }
 
   function resetDefaults() {
-    localStorage.removeItem('wyd_board_state_v3');
+    localStorage.removeItem('wyd_board_state_v4');
     state = { ...defaultState };
     document.getElementById('in-logo-file').value = '';
     document.getElementById('in-bg-file').value = '';
@@ -1144,8 +1177,8 @@
     }
   }
 
-  // 저장된 설정 불러오기
-  const saved = localStorage.getItem('wyd_board_state_v3');
+  // 저장된 설정 불러오기 (기존 v3 설정이 있으면 함께 호환)
+  const saved = localStorage.getItem('wyd_board_state_v4') || localStorage.getItem('wyd_board_state_v3');
   if (saved) {
     try {
       state = { ...defaultState, ...JSON.parse(saved) };
