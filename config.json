@@ -5,11 +5,11 @@
   "logoSrc": "logo.png",
   "logoSize": 550,
   "bgSrc": "",
-  "homestayPeople": 102,
-  "homestayHouseholds": 50,
+  "homestayPeople": 144,
+  "homestayHouseholds": 48,
   "volunteers": 11,
-  "donation": 145000000,
-  "layoutType": "list",
+  "donation": 183,276,000,
+  "layoutType": "grid2"
   "scrollSpeed": 45,
   "hostNames": [
     "김요한 가정",
