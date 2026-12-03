@@ -178,7 +178,8 @@
     padding: 36px 50px;
     display: flex;
     align-items: center;
-    gap: 44px;
+    justify-content: flex-start;
+    gap: 24px;
     box-shadow: 0 12px 26px rgba(28, 68, 155, 0.1);
     border: 2px solid rgba(255,255,255,0.9);
     min-height: 220px;
@@ -189,7 +190,7 @@
     height: 120px;
     flex-shrink: 0;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
   }
 
@@ -199,21 +200,8 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-  }
-
-  .stat-card.center-group {
-    justify-content: center;
-    gap: 48px;
-  }
-
-  .stat-card.center-group .stat-info {
-    flex: 0 1 auto;
     align-items: center;
     text-align: center;
-  }
-
-  .stat-card.center-group .stat-value-row {
-    justify-content: center;
   }
 
   .stat-label {
@@ -221,10 +209,12 @@
     font-weight: 700;
     color: #344054;
     margin-bottom: 6px;
+    text-align: center;
   }
 
   .stat-value-row {
     display: flex;
+    justify-content: center;
     align-items: baseline;
     gap: 14px;
     white-space: nowrap;
@@ -531,8 +521,6 @@
     margin-top: 4px;
   }
 </style>
-<!-- 외부 인풋 설정 파일 (config.js) -->
-<script src="config.js"></script>
 </head>
 <body>
 
@@ -661,14 +649,14 @@
         <button onclick="closeSettings()" style="background:none; border:none; font-size:22px; cursor:pointer;">✕</button>
       </div>
       <div class="help-text" style="margin-bottom:14px; color:#1c449b; font-weight:700;">
-        영구 반영은 저장소 <b>config.js</b> 파일을 수정해 커밋하세요. 여기서는 현재 화면 임시 미리보기만 가능합니다.
+        영구 반영은 저장소 <b>config.json</b> 파일을 수정해 커밋하세요. 여기서는 현재 화면 임시 미리보기만 가능합니다.
       </div>
 
       <div class="form-group">
         <label>상단 로고 임시 미리보기 (PNG/JPG)</label>
         <div style="display:flex; gap:8px; align-items:center;">
           <input type="file" id="in-logo-file" accept="image/*" onchange="handleLogoUpload(event)" style="flex:1;">
-          <button type="button" class="btn-small" onclick="clearLogoImage()">config.js 로고로</button>
+          <button type="button" class="btn-small" onclick="clearLogoImage()">config.json 로고로</button>
         </div>
         <div style="margin-top:8px; display:flex; align-items:center; gap:10px;">
           <span style="font-size:13px;">로고 크기:</span>
@@ -741,7 +729,7 @@
       </div>
 
       <div class="btn-group">
-        <button class="btn btn-secondary" onclick="resetDefaults()">config.js 값으로 되돌리기</button>
+        <button class="btn btn-secondary" onclick="resetDefaults()">config.json 값으로 되돌리기</button>
         <button class="btn btn-primary" onclick="saveAndApply()">임시 적용</button>
       </div>
       <button class="btn btn-fullscreen" onclick="toggleFullScreen()">🖥️ TV 전체화면 모드 전환 (F11)</button>
@@ -774,14 +762,11 @@
     return copy;
   }
 
-  let baseConfig = {
-    ...fallbackState,
-    ...normalizeExternalConfig(window.WYD_BOARD_CONFIG)
-  };
+  let baseConfig = { ...fallbackState };
   let state = { ...baseConfig, tempLogoDataUrl: '', tempBgDataUrl: '' };
   let currentPage = 1;
   let slideTimer = null;
-  let reloadTimer = null;
+  let refreshTimer = null;
   let scrollAnimId = null;
   let scrollOffset = 0;
   let lastFrameTime = 0;
@@ -933,16 +918,26 @@
     }
   }
 
-  function applyStateToUI() {
+  function withCacheBust(src) {
+    if (!src || src.startsWith('data:') || src.startsWith('blob:')) return src;
+    const sep = src.includes('?') ? '&' : '?';
+    return `${src}${sep}t=${Date.now()}`;
+  }
+
+  function applyStateToUI(options = {}) {
+    const resetPage = options.resetPage !== false;
+
     document.documentElement.style.setProperty('--logo-width', state.logoSize + 'px');
-    const activeLogoSrc = state.tempLogoDataUrl || state.logoSrc || 'logo.png';
+    const rawLogoSrc = state.tempLogoDataUrl || state.logoSrc || 'logo.png';
+    const activeLogoSrc = state.tempLogoDataUrl ? rawLogoSrc : withCacheBust(rawLogoSrc);
     document.getElementById('logo-img').src = activeLogoSrc;
     document.getElementById('logo-img-p2').src = activeLogoSrc;
 
     const wrapper = document.getElementById('tv-wrapper');
     const bgDecor = document.getElementById('default-bg-decor');
-    const activeBgSrc = state.tempBgDataUrl || state.bgSrc;
-    if (activeBgSrc) {
+    const rawBgSrc = state.tempBgDataUrl || state.bgSrc;
+    if (rawBgSrc) {
+      const activeBgSrc = state.tempBgDataUrl ? rawBgSrc : withCacheBust(rawBgSrc);
       wrapper.style.backgroundImage = `url('${activeBgSrc}')`;
       bgDecor.style.display = 'none';
     } else {
@@ -967,33 +962,54 @@
     if (currentPage === 2) {
       startAutoScrollIfNeeded();
     }
-    startSlideTimer();
-    startPageReloadTimer();
+    startSlideTimer(resetPage);
+    startConfigRefreshTimer();
   }
 
-  function startSlideTimer() {
+  function startSlideTimer(resetPage = true) {
     if (slideTimer) clearInterval(slideTimer);
     const sec = Number(state.intervalSec);
     if (!sec || sec <= 0) {
       switchPage(1);
       return;
     }
+    if (resetPage) {
+      switchPage(1);
+    }
     slideTimer = setInterval(() => {
       switchPage(currentPage === 1 ? 2 : 1);
     }, sec * 1000);
   }
 
-  function startPageReloadTimer() {
-    if (reloadTimer) clearInterval(reloadTimer);
+  async function loadConfigFromJson(isPeriodicRefresh = false) {
+    try {
+      const res = await fetch('config.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const ext = await res.json();
+      baseConfig = { ...fallbackState, ...normalizeExternalConfig(ext) };
+      state = {
+        ...baseConfig,
+        tempLogoDataUrl: state.tempLogoDataUrl || '',
+        tempBgDataUrl: state.tempBgDataUrl || ''
+      };
+      applyStateToUI({ resetPage: !isPeriodicRefresh });
+    } catch (err) {
+      console.warn('config.json 불러오기 실패, 기본값으로 렌더링합니다:', err);
+      if (!isPeriodicRefresh) {
+        applyStateToUI({ resetPage: true });
+      }
+    }
+  }
+
+  function startConfigRefreshTimer() {
+    if (refreshTimer) clearInterval(refreshTimer);
     const ms = Number(state.reloadIntervalMs);
     if (!ms || ms <= 0) return;
 
-    reloadTimer = setInterval(() => {
+    refreshTimer = setInterval(() => {
       const modalOpen = document.getElementById('settings-modal').classList.contains('open');
       if (modalOpen) return;
-      const url = new URL(window.location.href);
-      url.searchParams.set('v', Date.now());
-      window.location.replace(url.toString());
+      loadConfigFromJson(true);
     }, ms);
   }
 
@@ -1077,7 +1093,7 @@
     state.layoutType = document.getElementById('in-layout-type').value;
     state.scrollSpeed = Number(document.getElementById('in-scroll-speed').value) || 45;
     state.hostNames = document.getElementById('in-host-names').value;
-    applyStateToUI();
+    applyStateToUI({ resetPage: true });
     closeSettings();
   }
 
@@ -1086,7 +1102,7 @@
     document.getElementById('in-logo-file').value = '';
     document.getElementById('in-bg-file').value = '';
     openSettings();
-    applyStateToUI();
+    applyStateToUI({ resetPage: true });
   }
 
   function toggleFullScreen() {
@@ -1097,7 +1113,7 @@
     }
   }
 
-  applyStateToUI();
+  loadConfigFromJson(true);
   setInterval(updateDDay, 60000);
 </script>
 </body>
